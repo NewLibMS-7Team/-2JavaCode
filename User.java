@@ -3,7 +3,7 @@
  * user는 책을 대출할 수 있는 도서관 이용자 클래스이다.
  *
  * @author (Team 7)
- * @version Iteration 1 (2026-11-03)
+ * @version (2026-11-26)
  */
 public class User {
  

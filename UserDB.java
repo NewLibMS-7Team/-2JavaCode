@@ -4,7 +4,7 @@ import java.util.*;
  * userDB는 이용자DB 클래스이다.
  *
  * @author (Team 7)
- * @version Iteration 1 (2026-11-03)
+ * @version (2026-11-26)
  */
 public class UserDB {
  
@@ -15,7 +15,7 @@ public class UserDB {
      * @param  userID  검색할 학번
      * @return 학번이 일치하는 이용자 객체, 없으면 null
      */
-    public User search(String userID) {
+    public User searchID(String userID) {
         for (User u : users) {
             if (u.userID.equals(userID)) {
                 return u;

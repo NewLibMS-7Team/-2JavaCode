@@ -1,9 +1,9 @@
 import java.time.*;
 /**
- * loan은 이용자가 책을 대출한 정보를 나타내는 대출 클래스이다.
+ * Loan은 이용자가 책을 대출한 정보를 나타내는 대출 클래스이다.
  *
  * @author (Team 7)
- * @version Iteration 1 (2026-11-03)
+ * @version (2026-11-26)
  */
 
  
@@ -13,17 +13,24 @@ public class Loan {
     private LocalDate dueDate;   
  
     /**
-     * loan class constructor     
+     * Loan class constructor     
      * 
      * @param  user  책을 대출하는 이용자
      * @param  book  대출되는 책
      */
-    public loan(User user, Book book) {
+    public Loan(User user, Book book) {
         this.user = user;
         this.book = book;
  
         loanDate = LocalDate.now();
         dueDate = loanDate.plusDays(14);
+    }
+    
+    public boolean checkDueDate(){
+        boolean result;
+        if(LocalDate.now() > dueDate){
+            return result;
+        }
     }
     
      /**
@@ -35,6 +42,6 @@ public class Loan {
         user.display();
         book.display();
         System.out.println("대출일시: " + loanDate);
-        System.out.println("반납기한: " + returnDate);
+        System.out.println("반납기한: " + dueDate);
     }
 }

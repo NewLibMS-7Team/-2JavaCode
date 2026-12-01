@@ -3,7 +3,7 @@
  * book은 도서관에 등록된 책 클래스이다.
  *
  * @author (Team 7)
- * @version Iteration 1 (2026-11-03)
+ * @version (2026-11-26)
  */
 public class Book {
  

@@ -3,7 +3,7 @@
  * New 도서관관리시스템
  *
  * @author (Team 7)
- * @version Iteration 1 (2026-11-26)
+ * @version (2026-11-26)
  */
 public class NewLibMS {
     private String name;
@@ -18,11 +18,11 @@ public class NewLibMS {
         User result = UserDB.searchID(userID);
         
         if(result != null){
-            System.println("이미 등록되어있는 이용자입니다.");
+            System.out.println("이미 등록되어있는 이용자입니다.");
             return;
         }else{
             User user = new User(userID, name);
-            UserDB.save(user);
+            serDB.save(user);
             user.display();
         }
     }
@@ -65,13 +65,13 @@ public class NewLibMS {
             System.out.println("책 또는 학생증 이 등록되어있지않습니다");
         }
 
-        if (bookResult && !userResult) {
+        if (bookResult == false && userResult == false) {
             System.out.println("책 대출불가능. & 이용자 대출불가능.");
             return;
-        } else if (bookResult && !userResult) {
+        } else if (bookResult == true && userResult == false) {
             System.out.println("책 대출가능. & 이용자 대출불가능.");
             return;
-        } else if (!bookResult && userResult) {
+        } else if (bookResult == false && userResult == true) {
             System.out.println("책 대출불가능. & 이용자 대출가능.");
             return;
         }
