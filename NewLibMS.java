@@ -5,7 +5,7 @@ import java.util.ArrayList;
  * MyApp이 이 메서드들을 호출하고, 각 메서드는 사용자에게 보여줄 메시지를 돌려준다.
  *
  * @author (7팀)
- * @version (2026-12-13)
+ * @version (2026-12-14)
  */
 public class NewLibMS {
     private BookDB bookDB;
@@ -93,7 +93,6 @@ public class NewLibMS {
 
     /**
      * 책 한 권을 반납한다. 대출 기록은 LoanDB에 그대로 남는다.
-     * searchID(bookID) → search(book)
      * 
      * @param bookID  반납할 책의 ID
      * @return 반납 완료 안내 (연체 시 연체 안내 포함), 또는 오류 메시지
@@ -115,8 +114,10 @@ public class NewLibMS {
             text += processOverdue() + "\n";
         }
 
+        User user = resultLoan.getUser();
         resultLoan.unlink();
-        resultLoan.markReturned();
+        user.unlink(resultLoan);
+        resultLoan.markReturned();   // 반납일 기록 (거래 기록으로 남김)
         return text + "반납 완료\n" + resultBook.display();
     }
 
@@ -126,7 +127,7 @@ public class NewLibMS {
      * @param keyword  검색어 (제목 또는 저자)
      * @return 검색된 책 목록 (대출 가능 여부 포함), 또는 오류 메시지
      */
-    public String searchBook(String keyword) {
+     public String searchBook(String keyword) {
         if (checkInput(keyword) == false) {
             return "검색어를 입력하세요.";
         }
@@ -167,7 +168,10 @@ public class NewLibMS {
      * @return 검색어가 있으면 true, 비어 있으면 false
      */
     private boolean checkInput(String keyword) {
-        return keyword != null && !keyword.trim().isEmpty();
+        if (keyword == null || keyword.trim().isEmpty() == true) {
+            return false;   // 검색어가 비어 있음
+        }
+        return true;
     }
 
     /**

@@ -3,7 +3,7 @@ import java.util.*;
  * 등록된 모든 책을 책 ID 순서로 정렬해서 저장한다.
  *
  * @author (7팀)
- * @version (2026-12-10)
+ * @version (2026-12-14)
  */
 public class BookDB {
     private TreeSet<Book> books = new TreeSet<Book>();
@@ -32,7 +32,7 @@ public class BookDB {
 
     /**
      * 지금 대출할 수 있는 모든 책을 보여준다
-     * @return 대출 가능한 책 또는 없으면 오류 메시지
+     * @return 대출 가능한 책 
      */
     public String displayAvailableBooks() {
         String text = "";
@@ -47,7 +47,7 @@ public class BookDB {
 
     /**
      * 현재 대출 중인 모든 책을 보여준다
-     * @return 대출 중인 책 또는 없으면 오류 메시지
+     * @return 대출 중인 책
      */
     public String displayLoanedBooks() {
         String text = "";
@@ -60,7 +60,7 @@ public class BookDB {
         return text;
     }
     
-        /**
+    /**
      * 제목 또는 저자에 검색어가 들어 있는 책을 모두 찾는다.
      * @param keyword  검색어 (제목 또는 저자)
      * @return 일치하는 책 목록, 없으면 빈 목록

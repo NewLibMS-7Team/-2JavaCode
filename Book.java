@@ -2,7 +2,7 @@
  * 도서관의 책
  *
  * @author (7팀)
- * @version (2026-12-10)
+ * @version (2026-12-14)
  */
 public class Book implements Comparable<Book>{
     private String bookID;
@@ -68,7 +68,7 @@ public class Book implements Comparable<Book>{
         return bookID;
     }
     
-        /**
+    /**
      * @return 이 책의 제목
      */
     public String getTitle() {

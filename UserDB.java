@@ -4,7 +4,7 @@ import java.util.ArrayList;
  * 등록된 이용자를 저장한다.
  *
  * @author (7팀)
- * @version (2026-12-10)
+ * @version (2026-12-14)
  */
 public class UserDB {
     private ArrayList<User> users = new ArrayList<User>();

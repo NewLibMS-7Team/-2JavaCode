@@ -3,6 +3,9 @@ import java.time.LocalDate;
 /**
  * 대출 기록 한 건: 어떤 이용자가 어떤 책을 언제 대출했는지 나타낸다.
  * 대출 정보는 삭제하지 않는다. 반납된 대출은 반납일(returnDate)을 기록으로 남긴다.
+ *
+ * @author (7팀)
+ * @version (2026-12-14)
  */
 public class Loan {
     private User user;
