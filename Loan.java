@@ -28,7 +28,7 @@ public class Loan {
     
     public boolean checkDueDate(){
         boolean result;
-        if(LocalDate.now() > dueDate){
+        if(){
             return result;
         }
     }

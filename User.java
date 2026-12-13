@@ -26,7 +26,7 @@ public class User {
      *
      * @return  현재 대출이 없으면 true, 있으면 false
      */
-    public Boolean checkUser() {
+    public boolean checkUser() {
         return loan == null;
     }
  

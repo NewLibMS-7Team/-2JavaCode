@@ -28,7 +28,7 @@ public class Book {
      *
      * @return  현재 대출 중이 아니면 true, 대출 중이면 false
      */
-    public Boolean checkBook() {
+    public boolean checkBook() {
         return loan == null;
     }
     
