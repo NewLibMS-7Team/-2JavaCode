@@ -13,12 +13,12 @@ public class LoanDB {
     /**
      * 책의 현재 대출을 찾는다.
      * 반납된 대출은 건너뛴다.
-     * @param bookID  책의 ID
+     * @param book  찾을 책
      * @return 그 책의 현재 대출, 또는 대출 중이 아니면 null
      */
-    public Loan searchID(String bookID) {
+    public Loan search(Book book) {
         for (Loan l : loans) {
-            if (!l.isReturned() && l.getBook().getBookID().equals(bookID)) {
+            if (l.isReturned() == false && l.getBook() == book) {
                 return l;
             }
         }

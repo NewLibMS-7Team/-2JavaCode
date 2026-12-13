@@ -68,6 +68,20 @@ public class Book implements Comparable<Book>{
         return bookID;
     }
     
+        /**
+     * @return 이 책의 제목
+     */
+    public String getTitle() {
+        return title;
+    }
+
+    /**
+     * @return 이 책의 저자
+     */
+    public String getAuthor() {
+        return author;
+    }
+    
     /**
      * 책 ID를 기준으로 두 책의 순서를 비교한다. TreeSet이 정렬할 때 사용
      * @param other  비교할 다른 책

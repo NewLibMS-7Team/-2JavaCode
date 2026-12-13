@@ -1,5 +1,4 @@
-import java.util.TreeSet;
-
+import java.util.*;
 /**
  * 등록된 모든 책을 책 ID 순서로 정렬해서 저장한다.
  *
@@ -61,5 +60,20 @@ public class BookDB {
             }
         }
         return text;
+    }
+    
+        /**
+     * 제목 또는 저자에 검색어가 들어 있는 책을 모두 찾는다.
+     * @param keyword  검색어 (제목 또는 저자)
+     * @return 일치하는 책 목록, 없으면 빈 목록
+     */
+    public ArrayList<Book> search(String keyword) {
+        ArrayList<Book> result = new ArrayList<Book>();
+        for (Book b : books) {
+            if (b.getTitle().contains(keyword) || b.getAuthor().contains(keyword)) {
+                result.add(b);
+            }
+        }
+        return result;
     }
 }
