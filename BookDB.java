@@ -36,12 +36,10 @@ public class BookDB {
      */
     public String displayAvailableBooks() {
         String text = "";
-        boolean found = false;
         for (Book book : books) {
             boolean result = book.checkBook();
             if (result == true) {
                 text += book.display() + "\n";
-                found = true;
             }
         }
         return text;

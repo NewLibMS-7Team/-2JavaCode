@@ -38,11 +38,17 @@ public class Loan {
     }
 
     /**
-     * 반납기한 안에 반납하는지 확인한다.
-     * @return 오늘이 반납기한 이전(당일 포함)이면 true, 연체면 false
+     * 책이 반납기한 안에 반납되는지 확인한다.
+     * @return 오늘이 반납기한 당일이거나 그 전이면 true, 연체되었으면 false
      */
     public boolean checkDueDate() {
-        return !LocalDate.now().isAfter(dueDate);
+        LocalDate today = LocalDate.now();        
+
+        if (today.isAfter(dueDate) == true) {
+            return false;  
+        } else {
+            return true;  
+        }
     }
 
     /**
