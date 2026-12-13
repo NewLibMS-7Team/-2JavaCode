@@ -63,9 +63,12 @@ public class Book implements Comparable<Book> {
     public int compareTo(Book other) {
         return this.bookID.compareTo(other.bookID);
     }
+    
+    /**
+     * @return the registration number of this book
+     */
+    public String getBookID() 
+    { return bookID;
+    }
 
-    public String getBookID() { return bookID; }
-    public String getTitle()  { return title; }
-    public String getAuthor() { return author; }
-    public Loan getLoan()     { return loan; }
 }
