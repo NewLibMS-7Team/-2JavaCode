@@ -1,34 +1,65 @@
-import java.util.*;
+import java.util.TreeSet;
+
 /**
- * BookDB는 책DB 클래스이다.
+ * 등록된 모든 책을 책 ID 순서로 정렬해서 저장한다.
  *
- * @author (Team 7)
- * @version (2026-11-26)
+ * @author (7팀)
+ * @version (2026-12-10)
  */
 public class BookDB {
- 
-    TreeSet<Book> books = new TreeSet<Book>();   
-     /**
-     * 주어진 등록번호를 가진 책을 검색한다.
-     *
-     * @param  bookID  검색할 책의 등록번호
-     * @return  등록번호가 일치하는 책 객체, 없으면 null
+    private TreeSet<Book> books = new TreeSet<Book>();
+
+    /**
+     * 책 ID로 책을 찾는다.
+     * @param bookID  찾을 책 ID
+     * @return 일치하는 책 또는 등록되어 있지 않으면 null
      */
     public Book searchID(String bookID) {
         for (Book b : books) {
-            if (b.bookID.equals(bookID)) {
+            if (b.getBookID().equals(bookID)) {
                 return b;
             }
         }
         return null;
     }
-    
-     /**
-     * 새로운 책을 책DB에 저장한다.
-     *
-     * @param  book  저장할 책 객체
+
+    /**
+     * 새 책을 데이터베이스에 추가한다.
+     * @param book  저장할 책
      */
     public void save(Book book) {
         books.add(book);
+    }
+
+    /**
+     * 지금 대출할 수 있는 모든 책을 보여준다
+     * @return 대출 가능한 책 또는 없으면 오류 메시지
+     */
+    public String displayAvailableBooks() {
+        String text = "";
+        boolean found = false;
+        for (Book book : books) {
+            boolean result = book.checkBook();
+            if (result == true) {
+                text += book.display() + "\n";
+                found = true;
+            }
+        }
+        return text;
+    }
+
+    /**
+     * 현재 대출 중인 모든 책을 보여준다
+     * @return 대출 중인 책 또는 없으면 오류 메시지
+     */
+    public String displayLoanedBooks() {
+        String text = "";
+        for (Book book : books) {
+            boolean result = book.checkBook();
+            if (result == false) {
+                text += book.display() + "\n";
+            }
+        }
+        return text;
     }
 }

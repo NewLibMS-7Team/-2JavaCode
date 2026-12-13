@@ -1,74 +1,79 @@
 /**
- * book은 도서관에 등록된 책 클래스이다.
+ * 도서관의 책
  *
- * @author (Team 7)
- * @version (2026-12-13)
+ * @author (7팀)
+ * @version (2026-12-10)
  */
-public class Book implements Comparable<Book> {
-
+public class Book implements Comparable<Book>{
     private String bookID;
     private String title;
     private String author;
-    private Loan loan;    // null이면 대출 가능
+    private Loan loan;   // 현재 대출 (null = 대출 가능)
 
-    /** book class constructor
-     *
-     * @param  bookID  책의 등록번호 (바코드)
-     * @param  title   책의 제목
-     * @param  author  책의 저자
+    /**
+     * 대출이 없는 새 책을 만든다
+     * @param bookID  책의 등록번호
+     * @param title   책 제목
+     * @param author  책 저자
      */
     public Book(String bookID, String title, String author) {
         this.bookID = bookID;
         this.title = title;
         this.author = author;
-        this.loan = null;   // 초기 상태: 대출 가능
+        this.loan = null;
     }
 
     /**
-     * 대출가능한 책인지 여부를 체크한다.
-     *
-     * @return  현재 대출 중이 아니면 true, 대출 중이면 false
+     * 이 책의 정보와 대출 상태를 한 줄로 만든다.
+     * @return 예: "[bookID] title / author (대출 가능)"
+     */
+    public String display() {
+        String status;
+        if (loan == null) {
+            status = "대출 가능";
+        } else {
+            status = "대출 중";
+        }
+        return "[" + bookID + "] " + title + " / " + author + " (" + status + ")";
+    }
+
+    /**
+     * 이 책을 대출할 수 있는지 확인한다.
+     * @return 현재 대출이 없으면 true 대출 중이면 false
      */
     public boolean checkBook() {
         return loan == null;
     }
 
     /**
-     * 대출 정보를 책에 연결한다.
-     *
-     * @param  loan  연결할 대출 객체
+     * 이 책을 새 대출과 연결한다.
+     * Loan 생성자에서 호출된다.
+     * @param loan  이 책이 속하게 된 대출
      */
     public void link(Loan loan) {
         this.loan = loan;
     }
 
     /**
-     * 대출 정보와의 연결을 해제한다.
+     * 이 책과 대출의 연결을 끊어서 다시 대출 가능하게 만든다.
      */
     public void unlink() {
         this.loan = null;
     }
 
     /**
-     * 책의 정보(등록번호, 제목, 저자, 대출 가능 여부)를 화면에 출력한다.
+     * @return 이 책의 책ID
      */
-    public void display() {
-        String state = checkBook() ? "대출 가능" : "대출 중";
-        System.out.println("책: [" + bookID + "] " + title + " / " + author + " (" + state + ")");
+    public String getBookID() {
+        return bookID;
     }
-
+    
     /**
-     * TreeSet이 bookID 오름차순으로 정렬하도록 비교한다.
+     * 책 ID를 기준으로 두 책의 순서를 비교한다. TreeSet이 정렬할 때 사용
+     * @param other  비교할 다른 책
+     * @return 이 책이 앞이면 음수, 같으면 0, 뒤면 양수
      */
     public int compareTo(Book other) {
         return this.bookID.compareTo(other.bookID);
     }
-    
-    /**
-     * @return the registration number of this book
-     */
-    public String getBookID() 
-    { return bookID;
-    }
-
 }
